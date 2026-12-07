@@ -1,0 +1,11 @@
+{
+  "name": "take-your-meds-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static Vercel-ready demo for Take Your Meds",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "start": "python -m http.server 8000",
+    "build": "node -e \"console.log('Static site: no compilation is required.')\""
+  }
+}

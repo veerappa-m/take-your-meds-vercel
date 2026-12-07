@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102a43" />
+  <meta name="description" content="Take Your Meds — a smart medication reminder and tracking demo." />
+  <title>Take Your Meds | Medication Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Take Your Meds home">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 3.8a5.1 5.1 0 0 1 7.2 0l4.6 4.6a5.1 5.1 0 0 1-7.2 7.2L8.4 11a5.1 5.1 0 0 1 0-7.2Z"/><path d="m8.2 11.2 7.2-7.2M12 8.4h.01"/></svg></span>
+        <span class="brand-copy"><strong>take your meds</strong><small>YOUR DAILY HEALTH COMPANION</small></span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">◫</span>Dashboard</button>
+        <button class="nav-item" data-page="medicines"><span class="nav-icon">▤</span>My medicines</button>
+        <button class="nav-item" data-page="reminders"><span class="nav-icon">◷</span>Reminders <span class="nav-count" id="reminder-nav-count">0</span></button>
+        <button class="nav-item" data-page="history"><span class="nav-icon">↻</span>Medication history</button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▥</span>Reports & insights</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✳</div>
+          <strong>Small steps, better habits.</strong>
+          <p>Every dose is a step towards taking better care of yourself.</p>
+          <button id="quick-tip">View a health tip <span>→</span></button>
+        </div>
+        <div class="sidebar-user">
+          <div class="avatar">JD</div>
+          <div class="user-meta"><strong>Jordan Davis</strong><small>Demo account</small></div>
+          <button class="icon-button logout-btn" id="reset-demo" title="Reset demo data" aria-label="Reset demo data">↺</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumb-current">Dashboard</strong></div>
+        <div class="topbar-right">
+          <div class="live-date"><span class="live-dot"></span><span id="today-label">Today</span></div>
+          <button class="icon-button notification-button" id="top-test-reminder" aria-label="Test reminder" title="Test reminder">♧<i></i></button>
+          <div class="top-avatar">JD</div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <div class="demo-notice"><span class="demo-spark">✦</span><span><strong>Interactive demo workspace</strong> — sample information is stored in this browser only.</span><button id="dismiss-notice" aria-label="Dismiss notice">×</button></div>
+
+        <section class="page active" id="page-dashboard">
+          <div class="page-heading heading-with-action">
+            <div><p class="eyebrow" id="greeting">GOOD DAY, JORDAN</p><h1>Your health, <span>in rhythm.</span></h1><p class="subheading">Here’s your medication overview for today.</p></div>
+            <button class="button button-primary" data-open-medicine><span>＋</span> Add medicine</button>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon teal">▤</span><span class="stat-caption">ACTIVE MEDICINES</span></div><div class="stat-value" id="stat-medicines">0</div><div class="stat-foot"><span class="foot-dot teal-dot"></span>Across your active courses</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">◷</span><span class="stat-caption">TODAY'S DOSES</span></div><div class="stat-value" id="stat-scheduled">0</div><div class="stat-foot">Scheduled for today</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon green">✓</span><span class="stat-caption">TAKEN</span></div><div class="stat-value" id="stat-taken">0</div><div class="stat-foot"><span class="positive-text" id="taken-percent">0%</span> of today's doses</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon amber">!</span><span class="stat-caption">NEEDS ATTENTION</span></div><div class="stat-value" id="stat-attention">0</div><div class="stat-foot">Pending or missed doses</div></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel schedule-panel">
+              <div class="panel-heading"><div><h2>Today's schedule</h2><p>Your medication plan at a glance</p></div><button class="text-button" data-navigate="reminders">View all reminders <span>→</span></button></div>
+              <div class="schedule-summary"><div><span class="summary-number" id="schedule-completed">0</span><span class="summary-label">completed</span></div><div class="progress-track"><span id="schedule-progress"></span></div><div><span class="summary-number" id="schedule-total">0</span><span class="summary-label">total doses</span></div></div>
+              <div id="today-schedule" class="dose-list"></div>
+              <div class="empty-state compact-empty" id="dashboard-empty" hidden><span>✧</span><strong>Your schedule is clear</strong><p>Add a medicine to start building your daily routine.</p><button class="text-button" data-open-medicine>Add your first medicine →</button></div>
+            </section>
+
+            <section class="panel adherence-panel">
+              <div class="panel-heading"><div><h2>Adherence snapshot</h2><p>How you're doing today</p></div><span class="period-pill">TODAY</span></div>
+              <div class="donut-wrap"><div class="donut-chart" id="adherence-donut"><div class="donut-center"><strong id="adherence-value">0%</strong><span>adherence</span></div></div></div>
+              <div class="legend-list"><div><span class="legend-dot taken-dot"></span><span>Taken</span><strong id="legend-taken">0</strong></div><div><span class="legend-dot pending-dot"></span><span>Pending</span><strong id="legend-pending">0</strong></div><div><span class="legend-dot skipped-dot"></span><span>Skipped / missed</span><strong id="legend-skipped">0</strong></div></div>
+              <div class="insight-note"><span>✦</span><p id="adherence-insight">A consistent routine starts with one dose at a time.</p></div>
+            </section>
+          </div>
+
+          <section class="panel courses-panel"><div class="panel-heading"><div><h2>Your medication courses</h2><p>Keep track of your ongoing plans</p></div><button class="text-button" id="add-course-inline">＋ New course</button></div><div class="course-grid" id="course-grid"></div></section>
+        </section>
+
+        <section class="page" id="page-medicines">
+          <div class="page-heading heading-with-action"><div><p class="eyebrow">YOUR TREATMENT PLAN</p><h1>My <span>medicines.</span></h1><p class="subheading">Manage your medicines and the routines that keep you on track.</p></div><button class="button button-primary" data-open-medicine><span>＋</span> Add medicine</button></div>
+          <div class="toolbar"><div class="search-box"><span>⌕</span><input type="search" id="medicine-search" placeholder="Search medicines or instructions..." /></div><select id="course-filter" class="select-control"><option value="all">All courses</option></select><select id="medicine-status-filter" class="select-control"><option value="all">All medicines</option><option value="active">Active only</option></select></div>
+          <div class="medicine-grid" id="medicine-grid"></div>
+          <section class="panel course-management"><div class="panel-heading"><div><h2>Course management</h2><p>Create and organise your medication plans</p></div><button class="button button-secondary button-small" id="add-course-button">＋ Add course</button></div><div id="course-table-wrap"></div></section>
+        </section>
+
+        <section class="page" id="page-reminders">
+          <div class="page-heading heading-with-action"><div><p class="eyebrow">STAY ON SCHEDULE</p><h1>Reminders & <span>doses.</span></h1><p class="subheading">A clear view of what’s due, completed and coming up.</p></div><button class="button button-secondary" id="test-reminder"><span>◷</span> Test reminder</button></div>
+          <div class="reminder-summary-grid"><div class="mini-stat"><span class="mini-stat-icon blue">◷</span><div><strong id="reminder-pending">0</strong><small>Pending</small></div></div><div class="mini-stat"><span class="mini-stat-icon green">✓</span><div><strong id="reminder-taken">0</strong><small>Taken</small></div></div><div class="mini-stat"><span class="mini-stat-icon red">!</span><div><strong id="reminder-missed">0</strong><small>Missed</small></div></div></div>
+          <section class="panel reminders-panel"><div class="panel-heading"><div><h2>Today's reminders</h2><p>Use the actions to update each dose</p></div><span class="period-pill" id="reminder-date-pill">TODAY</span></div><div id="reminder-list" class="reminder-list"></div></section>
+          <div class="reminder-footnote"><span>ⓘ</span><p><strong>Reminder note:</strong> Keep this page open to receive in-app reminder alerts. Browser notifications are optional and require your permission. This demo is not a substitute for medical advice.</p></div>
+        </section>
+
+        <section class="page" id="page-history">
+          <div class="page-heading"><div><p class="eyebrow">YOUR MEDICATION JOURNAL</p><h1>Every step, <span>recorded.</span></h1><p class="subheading">Review your medication activity and past dose decisions.</p></div></div>
+          <div class="toolbar history-toolbar"><div class="search-box"><span>⌕</span><input type="search" id="history-search" placeholder="Search by medicine name..." /></div><select id="history-status" class="select-control"><option value="all">All statuses</option><option value="taken">Taken</option><option value="skipped">Skipped</option><option value="snoozed">Snoozed</option></select><select id="history-range" class="select-control"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="all">All time</option></select></div>
+          <section class="panel history-panel"><div class="panel-heading"><div><h2>Activity log</h2><p id="history-count-label">Your recent medication activity</p></div><span class="period-pill">LATEST FIRST</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>MEDICINE</th><th>DATE & TIME</th><th>COURSE</th><th>STATUS</th></tr></thead><tbody id="history-table-body"></tbody></table></div><div id="history-empty" class="empty-state" hidden><span>↻</span><strong>No matching activity</strong><p>Try changing your search or filters.</p></div></section>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="page-heading heading-with-action"><div><p class="eyebrow">YOUR PROGRESS, VISUALISED</p><h1>Reports & <span>insights.</span></h1><p class="subheading">Understand your consistency over time.</p></div><span class="period-pill report-period">LAST 7 DAYS</span></div>
+          <div class="report-top-grid"><section class="panel report-score"><p class="eyebrow">OVERALL ADHERENCE</p><div class="score-line"><strong id="weekly-adherence">0%</strong><span class="score-chip" id="weekly-trend">THIS WEEK</span></div><p>Based on completed and scheduled doses recorded in your demo workspace.</p><div class="score-meter"><span id="weekly-meter"></span></div><div class="score-foot"><span>0%</span><span>100%</span></div></section><section class="panel report-breakdown"><div class="panel-heading"><div><h2>Dose breakdown</h2><p>Recorded actions this week</p></div></div><div class="breakdown-row"><span class="legend-dot taken-dot"></span><span>Taken</span><strong id="report-taken">0</strong></div><div class="breakdown-row"><span class="legend-dot skipped-dot"></span><span>Skipped</span><strong id="report-skipped">0</strong></div><div class="breakdown-row"><span class="legend-dot snoozed-dot"></span><span>Snoozed</span><strong id="report-snoozed">0</strong></div></section></div>
+          <section class="panel weekly-chart-panel"><div class="panel-heading"><div><h2>Weekly medication activity</h2><p>Daily doses marked as taken or skipped</p></div><span class="period-pill">7 DAYS</span></div><div class="weekly-chart" id="weekly-chart"></div></section>
+          <section class="panel report-note"><span class="note-icon">✦</span><div><strong>Your consistency matters</strong><p id="report-insight">Small, repeatable actions can help build a stronger routine. Keep following the instructions provided by your healthcare professional.</p></div></section>
+        </section>
+
+        <footer class="app-footer"><span>© 2026 Take Your Meds</span><span>Made for healthier daily routines <b>♥</b></span><span class="footer-demo">STUDENT PROJECT DEMO</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-header"><div><p class="eyebrow" id="modal-eyebrow">YOUR HEALTH PLAN</p><h2 id="modal-title">Add a medicine</h2></div><button class="icon-button modal-close" id="modal-close" aria-label="Close dialog">×</button></div><div id="modal-content"></div></section>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
